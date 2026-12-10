@@ -10,12 +10,12 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@v7.0.1
 
       - name: Activate Hermit
         run: echo "${GITHUB_WORKSPACE}/bin" >> "$GITHUB_PATH"
 
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+      - uses: actions/cache@v6.1.0
         with:
           path: |
             ~/go/pkg/mod
@@ -23,7 +23,7 @@ jobs:
           key: go-${{ hashFiles('go.sum') }}
           restore-keys: go-
 
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+      - uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
           java-version: 21
@@ -37,12 +37,12 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@v7.0.1
 
       - name: Activate Hermit
         run: echo "${GITHUB_WORKSPACE}/bin" >> "$GITHUB_PATH"
 
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+      - uses: actions/cache@v6.1.0
         with:
           path: |
             ~/go/pkg/mod
@@ -59,14 +59,14 @@ jobs:
     permissions:
       actions: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
       - name: Activate Hermit
         run: echo "${GITHUB_WORKSPACE}/bin" >> "$GITHUB_PATH"
 
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+      - uses: actions/cache@v6.1.0
         with:
           path: |
             ~/go/pkg/mod
@@ -74,7 +74,7 @@ jobs:
           key: go-${{ hashFiles('go.sum') }}
           restore-keys: go-
 
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+      - uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
           java-version: 25
@@ -89,7 +89,7 @@ jobs:
           cp -r cmd/gradle-cache/testdata/gradle-project "$RUNNER_TEMP/project"
           chmod +x "$RUNNER_TEMP/project/gradlew"
 
-      - uses: ./
+      - uses: $/
         with:
           cache-key: integration-test
           project-dir: ${{ runner.temp }}/project
@@ -115,14 +115,14 @@ jobs:
     env:
       GITHUB_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
       - name: Activate Hermit
         run: echo "${GITHUB_WORKSPACE}/bin" >> "$GITHUB_PATH"
 
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+      - uses: actions/cache@v6.1.0
         with:
           path: |
             ~/go/pkg/mod
@@ -130,7 +130,7 @@ jobs:
           key: go-${{ hashFiles('go.sum') }}
           restore-keys: go-
 
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+      - uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
           java-version: 25
@@ -146,7 +146,7 @@ jobs:
           chmod +x "$RUNNER_TEMP/project/gradlew"
 
       # Restore the full bundle, then verify it.
-      - uses: ./
+      - uses: $/
         with:
           cache-key: integration-test
           project-dir: ${{ runner.temp }}/project
@@ -180,14 +180,14 @@ jobs:
     permissions:
       actions: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
       - name: Activate Hermit
         run: echo "${GITHUB_WORKSPACE}/bin" >> "$GITHUB_PATH"
 
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+      - uses: actions/cache@v6.1.0
         with:
           path: |
             ~/go/pkg/mod
@@ -195,7 +195,7 @@ jobs:
           key: go-${{ hashFiles('go.sum') }}
           restore-keys: go-
 
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+      - uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
           java-version: 25
@@ -212,7 +212,7 @@ jobs:
           echo '// delta change' >> "$RUNNER_TEMP/project/build.gradle.kts"
 
       # Restore full + delta bundle concurrently.
-      - uses: ./
+      - uses: $/
         with:
           cache-key: integration-test
           project-dir: ${{ runner.temp }}/project
@@ -235,14 +235,14 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
       - name: Activate Hermit
         run: echo "${GITHUB_WORKSPACE}/bin" >> "$GITHUB_PATH"
 
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+      - uses: actions/cache@v6.1.0
         with:
           path: |
             ~/go/pkg/mod
